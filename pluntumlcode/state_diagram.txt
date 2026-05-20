@@ -1,0 +1,107 @@
+@startuml Yoga Application State Diagram
+
+' Style settings
+skinparam state {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+}
+
+' Initial and Final states
+[*] --> NotStarted
+
+' Main Application States
+state NotStarted
+state "Application Running" as Running {
+    state "Not Authenticated" as NotAuth
+    state "Authenticated" as Auth {
+        state "Main Menu" as Menu
+        
+        ' Session States
+        state "Session Management" as SessionMgmt {
+            state "Browsing Sessions" as BrowseSessions
+            state "Creating Session" as CreateSession {
+                state "Selecting Type" as SelectType
+                state "Setting Date/Time" as SetDateTime
+                state "Adding Reminder" as AddReminder
+            }
+            state "Viewing Sessions" as ViewSessions
+        }
+        
+        ' Library States
+        state "Library Access" as Library {
+            state "Viewing Yoga Poses" as ViewPoses
+            state "Viewing Meditation" as ViewMeditation
+            state "Viewing Breathing" as ViewBreathing
+        }
+        
+        ' Reminder States
+        state "Reminder Management" as ReminderMgmt {
+            state "Viewing Reminders" as ViewReminders
+            state "Setting Reminder" as SetReminder
+            state "Deleting Reminder" as DeleteReminder
+        }
+    }
+}
+
+' Transitions
+NotStarted --> NotAuth : Start Application
+NotAuth --> Auth : Login Successfully
+NotAuth --> NotAuth : Login Failed
+Auth --> NotAuth : Logout
+
+' Menu Transitions
+Auth --> Menu : Show Menu
+Menu --> SessionMgmt : Select Session Management
+Menu --> Library : Select Library
+Menu --> ReminderMgmt : Select Reminder Management
+
+' Session Management Transitions
+SessionMgmt --> BrowseSessions : View All Sessions
+SessionMgmt --> CreateSession : Create New Session
+CreateSession --> SelectType : Choose Activity
+SelectType --> SetDateTime : Select Type
+SetDateTime --> AddReminder : Set Schedule
+AddReminder --> Menu : Complete
+
+' Library Transitions
+Library --> ViewPoses : Select Yoga
+Library --> ViewMeditation : Select Meditation
+Library --> ViewBreathing : Select Breathing
+ViewPoses --> Menu : Back
+ViewMeditation --> Menu : Back
+ViewBreathing --> Menu : Back
+
+' Reminder Management Transitions
+ReminderMgmt --> ViewReminders : View All
+ReminderMgmt --> SetReminder : Create New
+ReminderMgmt --> DeleteReminder : Remove Existing
+ViewReminders --> Menu : Back
+SetReminder --> Menu : Complete
+DeleteReminder --> Menu : Complete
+
+' Exit Application
+Auth --> [*] : Exit
+NotAuth --> [*] : Exit
+
+' Notes
+note right of NotStarted
+  Application not yet initialized
+end note
+
+note right of Auth
+  User successfully logged in
+  Can access all features
+end note
+
+note right of SessionMgmt
+  Managing yoga, meditation,
+  and breathing sessions
+end note
+
+note right of Library
+  Browsing available
+  exercises and techniques
+end note
+
+@enduml

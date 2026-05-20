@@ -1,0 +1,121 @@
+@startuml
+!theme plain
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam ArrowColor #2C3E50
+skinparam PackageBackgroundColor white
+skinparam PackageBorderColor #2C3E50
+skinparam PackageFontColor #2C3E50
+skinparam PackageFontSize 14
+
+title Yoga Application - Package Diagram
+
+package "Presentation Layer" as UI #LightBlue {
+    package "Mobile UI" as MobileUI {
+        [User Interface Components]
+        [Navigation]
+        [Views]
+    }
+    package "View Models" as ViewModels {
+        [State Management]
+        [Data Binding]
+    }
+}
+
+package "Business Layer" as Business #LightGreen {
+    package "Core Services" as Core {
+        [Session Manager]
+        [Progress Tracker]
+        [Authentication]
+    }
+    package "Domain Models" as Domain {
+        [User]
+        [Session]
+        [Pose]
+        [Progress]
+    }
+    package "Business Logic" as Logic {
+        [Session Controller]
+        [Progress Calculator]
+        [Achievement Manager]
+    }
+}
+
+package "Data Layer" as Data #LightYellow {
+    package "Data Access" as DataAccess {
+        [Repository Interfaces]
+        [Data Mappers]
+    }
+    package "Persistence" as Persistence {
+        [Local Storage]
+        [Remote Storage]
+    }
+    package "External Services" as External {
+        [API Clients]
+        [Cloud Services]
+    }
+}
+
+package "Infrastructure" as Infra #LightGray {
+    package "Common" as Common {
+        [Utilities]
+        [Constants]
+        [Configurations]
+    }
+    package "Security" as Security {
+        [Encryption]
+        [Authentication]
+        [Authorization]
+    }
+}
+
+' Relationships
+UI ..> Business : uses
+Business ..> Data : uses
+Business ..> Infra : uses
+Data ..> Infra : uses
+
+MobileUI ..> ViewModels : uses
+Core ..> Domain : uses
+Logic ..> Domain : uses
+DataAccess ..> Persistence : uses
+DataAccess ..> External : uses
+
+' Detailed dependencies
+[User Interface Components] ..> [State Management]
+[Session Manager] ..> [Session]
+[Progress Tracker] ..> [Progress]
+[Session Controller] ..> [Session Manager]
+[Progress Calculator] ..> [Progress Tracker]
+[Repository Interfaces] ..> [Data Mappers]
+[API Clients] ..> [Cloud Services]
+
+legend right
+|= Color |= Layer |
+|<#LightBlue>| Presentation Layer |
+|<#LightGreen>| Business Layer |
+|<#LightYellow>| Data Layer |
+|<#LightGray>| Infrastructure Layer |
+endlegend
+
+note right of UI
+  Handles all user interface
+  and presentation logic
+end note
+
+note right of Business
+  Contains core business logic
+  and domain models
+end note
+
+note right of Data
+  Manages data persistence
+  and external services
+end note
+
+note right of Infra
+  Provides common utilities
+  and cross-cutting concerns
+end note
+
+@enduml

@@ -1,0 +1,116 @@
+@startuml
+!define Table(name,desc) class name as "desc" << (T,#FFAAAA) >>
+!define primary_key(x) <b><color:red>x</color></b>
+!define foreign_key(x) <color:blue>x</color>
+!define unique(x) <color:green>x</color>
+!define not_null(x) <u>x</u>
+
+hide methods
+hide stereotypes
+
+skinparam class {
+    BackgroundColor White
+    ArrowColor Black
+    BorderColor Black
+}
+
+' User Entity
+Table(Users, "Users") {
+    primary_key(user_id): INT
+    not_null(username): VARCHAR(50)
+    not_null(email): VARCHAR(100)
+    not_null(password_hash): VARCHAR(255)
+    not_null(created_at): TIMESTAMP
+    profile_picture: VARCHAR(255)
+    last_login: TIMESTAMP
+}
+
+' User Profile Entity
+Table(UserProfiles, "User Profiles") {
+    primary_key(profile_id): INT
+    foreign_key(user_id): INT
+    not_null(first_name): VARCHAR(50)
+    not_null(last_name): VARCHAR(50)
+    birth_date: DATE
+    weight: DECIMAL(5,2)
+    height: DECIMAL(5,2)
+    fitness_level: ENUM
+    goals: TEXT
+}
+
+' Yoga Poses Entity
+Table(YogaPoses, "Yoga Poses") {
+    primary_key(pose_id): INT
+    not_null(name): VARCHAR(100)
+    not_null(sanskrit_name): VARCHAR(100)
+    not_null(difficulty_level): ENUM
+    description: TEXT
+    benefits: TEXT
+    image_url: VARCHAR(255)
+    video_url: VARCHAR(255)
+    not_null(duration): INT
+}
+
+' Sessions Entity
+Table(Sessions, "Sessions") {
+    primary_key(session_id): INT
+    foreign_key(user_id): INT
+    not_null(start_time): TIMESTAMP
+    end_time: TIMESTAMP
+    not_null(duration): INT
+    calories_burned: INT
+    notes: TEXT
+}
+
+' Session Poses Entity
+Table(SessionPoses, "Session Poses") {
+    primary_key(session_pose_id): INT
+    foreign_key(session_id): INT
+    foreign_key(pose_id): INT
+    not_null(sequence_order): INT
+    not_null(duration): INT
+    completed: BOOLEAN
+}
+
+' Progress Tracking Entity
+Table(ProgressTracking, "Progress Tracking") {
+    primary_key(progress_id): INT
+    foreign_key(user_id): INT
+    not_null(date): DATE
+    flexibility_score: DECIMAL(5,2)
+    strength_score: DECIMAL(5,2)
+    balance_score: DECIMAL(5,2)
+    notes: TEXT
+}
+
+' Achievements Entity
+Table(Achievements, "Achievements") {
+    primary_key(achievement_id): INT
+    not_null(name): VARCHAR(100)
+    description: TEXT
+    not_null(points): INT
+    badge_url: VARCHAR(255)
+}
+
+' User Achievements Entity
+Table(UserAchievements, "User Achievements") {
+    primary_key(user_achievement_id): INT
+    foreign_key(user_id): INT
+    foreign_key(achievement_id): INT
+    not_null(earned_date): TIMESTAMP
+}
+
+' Relationships
+Users ||--o{ UserProfiles : "has"
+Users ||--o{ Sessions : "participates in"
+Users ||--o{ ProgressTracking : "tracks"
+Users ||--o{ UserAchievements : "earns"
+Sessions ||--o{ SessionPoses : "contains"
+YogaPoses ||--o{ SessionPoses : "included in"
+Achievements ||--o{ UserAchievements : "awarded to"
+
+note "All timestamps use UTC" as TimeNote
+note "Difficulty levels: Beginner, Intermediate, Advanced" as DifficultyNote
+note "Fitness levels: Novice, Intermediate, Advanced, Expert" as FitnessNote
+
+@enduml

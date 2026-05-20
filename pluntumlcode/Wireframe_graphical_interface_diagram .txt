@@ -1,0 +1,119 @@
+@startsalt
+{
+  
+  {+ Login Screen
+    {
+      Login to Your Yoga Journey
+      ==
+      {
+        Username | "                 "
+        Password | "***************"
+        [X] Remember me
+      }
+      [  Login  ]
+      [Register]
+      <&arrow-circle-right> Forgot Password?
+    }
+  }
+
+  {+ Dashboard
+    {^
+      {/ 
+        {^ Welcome, John!
+          {
+            [My Progress]  |  [Today's Schedule]  |  [Notifications]
+          }
+          {#
+            . | Morning | Afternoon | Evening
+            Monday | Sun Salutation | - | Meditation
+            Tuesday | Breathing | Yoga Flow | -
+            Wednesday | - | Power Yoga | Relaxation
+          }
+        }
+        {^ Quick Actions
+          [Start Session] | [View Progress] | [Set Reminder]
+        }
+      }
+    }
+  }
+
+  {+ Exercise Details
+    {
+      Sun Salutation Flow
+      ==
+      {^
+        {
+          Duration: 30 minutes
+          Difficulty: Intermediate
+          Equipment: Yoga Mat
+        }
+        {#
+          Step | Instructions | Duration
+          1 | Mountain Pose | 1 min
+          2 | Raised Arms | 30 sec
+          3 | Forward Fold | 1 min
+          4 | Plank Pose | 45 sec
+        }
+        [Start Exercise] | [Add to Routine] | [Share]
+      }
+    }
+  }
+
+  {+ Profile Settings
+    {
+      My Profile
+      ==
+      {
+        First Name | "John            "
+        Last Name | "Doe             "
+        Email | "john@example.com"
+        Experience Level | ^Intermediate^
+        Preferred Time | ^Morning^
+      }
+      Preferences
+      {[X] Morning Reminders
+       [X] Progress Updates
+       [ ] Email Notifications
+       [X] Push Notifications}
+      [Save Changes] | [Cancel]
+    }
+  }
+
+  {+ Session Progress
+    {
+      Current Session
+      ==
+      {^
+        Time Elapsed: 15:30
+        {
+          [PAUSE] | [END SESSION] | [NEXT POSE]
+        }
+        Current Pose: Warrior II
+        Next Pose: Triangle Pose
+        {
+          Progress: [====>    ] 60%
+        }
+        Tips:
+        * Keep your back straight
+        * Breathe deeply
+        * Align your feet
+      }
+    }
+  }
+
+  {+ Notifications
+    {
+      Notifications & Reminders
+      ==
+      {#
+        Time | Type | Message | Action
+        08:00 | Reminder | Morning Yoga Session | [View]
+        12:30 | Achievement | Completed 7-Day Streak! | [Share]
+        15:00 | Update | New Meditation Added | [Check]
+        18:00 | Reminder | Evening Relaxation | [View]
+      }
+      [Mark All as Read] | [Settings]
+    }
+  }
+}
+@endsalt

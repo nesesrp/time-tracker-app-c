@@ -1,0 +1,112 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultTextAlignment center
+skinparam roundCorner 20
+skinparam padding 5
+
+' Custom styles for SDL
+skinparam state {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+    FontColor Black
+}
+
+skinparam arrow {
+    Color DarkBlue
+    FontColor DarkBlue
+}
+
+title Yoga Application - SDL Diagram
+
+[*] --> Idle
+
+state Idle {
+    [*] --> WaitingForLogin
+    
+    state WaitingForLogin {
+        state "Check Credentials" as check
+        state "Validate Session" as validate
+        
+        [*] --> check
+        check --> validate : valid credentials
+        validate --> LoggedIn : session valid
+        validate --> check : session invalid
+        check --> WaitingForLogin : invalid credentials
+    }
+}
+
+state LoggedIn {
+    state "Main Menu" as menu
+    state "Session Management" as session
+    state "Profile Management" as profile
+    state "Exercise Library" as library
+    
+    [*] --> menu
+    
+    menu --> session : select session
+    menu --> profile : select profile
+    menu --> library : select library
+    
+    state session {
+        state "Plan Session" as plan
+        state "Execute Session" as execute
+        state "Track Progress" as track
+        
+        [*] --> plan
+        plan --> execute : start session
+        execute --> track : complete session
+        track --> plan : new session
+    }
+    
+    state profile {
+        state "View Profile" as view
+        state "Edit Preferences" as edit
+        state "Check Progress" as progress
+        
+        [*] --> view
+        view --> edit : modify
+        view --> progress : check stats
+        edit --> view : save
+        progress --> view : back
+    }
+    
+    state library {
+        state "Browse Exercises" as browse
+        state "View Details" as details
+        state "Add to Routine" as routine
+        
+        [*] --> browse
+        browse --> details : select exercise
+        details --> routine : add exercise
+        routine --> browse : continue browsing
+    }
+}
+
+state "Notification Handler" as notify {
+    state "Check Schedule" as schedule
+    state "Send Reminder" as remind
+    state "Update Status" as update
+    
+    [*] --> schedule
+    schedule --> remind : time match
+    remind --> update : sent
+    update --> schedule : complete
+}
+
+' Main state transitions
+LoggedIn --> Idle : logout
+notify --> LoggedIn : notification clicked
+
+' Signal channels
+LoggedIn -[dotted]-> notify : subscribe
+notify -[dotted]-> LoggedIn : notify
+
+legend right
+|= State Type |= Description |
+| Idle | System waiting state |
+| LoggedIn | Active user session |
+| Notification | Async notifications |
+| Session | Exercise session flow |
+endlegend
+
+@enduml

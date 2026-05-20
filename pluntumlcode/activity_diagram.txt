@@ -1,0 +1,94 @@
+@startuml Yoga Application Activity Diagram
+
+' Style settings
+skinparam ActivityBackgroundColor White
+skinparam ActivityBorderColor Black
+skinparam ArrowColor Black
+
+|User|
+start
+:Launch Application;
+
+|System|
+:Initialize Database;
+:Load Library Data;
+
+|User|
+if (Has Account?) then (yes)
+  :Login;
+  |System|
+  if (Valid Credentials?) then (yes)
+    :Show Main Menu;
+  else (no)
+    :Display Error Message;
+    stop
+  endif
+else (no)
+  :Register;
+  |System|
+  if (Username Available?) then (yes)
+    :Create Account;
+    :Show Main Menu;
+  else (no)
+    :Display Error Message;
+    stop
+  endif
+endif
+
+|User|
+repeat
+  split
+    :Browse Library;
+    |System|
+    :Display Available;
+    detach
+  split again
+    :Schedule Session;
+    |System|
+    :Show Session Types;
+    |User|
+    split
+      :Choose Yoga;
+    split again
+      :Choose Meditation;
+    split again
+      :Choose Breathing;
+    end split
+    |System|
+    :Create Session;
+    :Ask for Reminder;
+    |User|
+    if (Set Reminder?) then (yes)
+      :Configure Reminder;
+      |System|
+      :Save Reminder;
+    else (no)
+    endif
+    detach
+  split again
+    :View Sessions;
+    |System|
+    :Display Sessions;
+    detach
+  split again
+    :View Reminders;
+    |System|
+    :Display Reminders;
+    |User|
+    if (Delete Reminder?) then (yes)
+      :Select Reminder;
+      |System|
+      :Remove Reminder;
+    else (no)
+    endif
+    detach
+  end split
+repeat while (Continue Using App?) is (yes)
+->no;
+
+|System|
+:Close Database Connection;
+
+stop
+
+@enduml

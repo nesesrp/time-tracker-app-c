@@ -1,0 +1,76 @@
+@startuml Yoga Application Deployment Diagram
+
+' Style settings
+skinparam node {
+  BackgroundColor White
+  BorderColor Black
+}
+
+skinparam component {
+  BackgroundColor White
+  BorderColor Black
+}
+
+skinparam database {
+  BackgroundColor White
+  BorderColor Black
+}
+
+' Main Deployment
+node "User's Computer" as computer {
+  node "Java Runtime Environment 8+" as jre {
+    component "YogaApp.jar" as jar {
+      [YogaApp]
+      [Yoga]
+      [DatabaseHelper]
+      [Session]
+      [Reminder]
+      [YogaPose]
+      [MeditationTechnique]
+      [BreathingExercise]
+    }
+    
+    artifact "Configuration" as config {
+      file "application.properties"
+      file "logback.xml"
+    }
+  }
+
+  node "Local Storage" as storage {
+    database "SQLite Database" as db {
+      [yoga_app.db]
+    }
+    
+    artifact "Log Files" as logs {
+      file "app.log"
+      file "error.log"
+    }
+  }
+}
+
+' Dependencies
+YogaApp --> Yoga
+Yoga --> DatabaseHelper
+DatabaseHelper --> db : JDBC
+DatabaseHelper --> logs : writes
+
+' Deployment Dependencies
+jar --> storage : uses
+jre --> storage : access
+
+' Notes
+note right of computer
+  Desktop Application Environment
+end note
+
+note right of jre
+  Java Runtime Environment
+  Version 8 or higher required
+end note
+
+note right of storage
+  Local file system for
+  database and log storage
+end note
+
+@enduml

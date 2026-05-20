@@ -1,0 +1,54 @@
+@startyaml
+yogaApplication:
+  user:
+    id: "123"
+    username: "yogaUser"
+    email: "user@example.com"
+    profile:
+      firstName: "John"
+      lastName: "Doe"
+      experienceLevel: "INTERMEDIATE"
+      preferences:
+        - "morning_yoga"
+        - "meditation"
+        - "breathing_exercises"
+
+  sessions:
+    - id: "session_001"
+      type: "YOGA"
+      startTime: "2024-03-20T08:00:00"
+      duration: 60
+      status: "COMPLETED"
+      exercise:
+        id: "ex_101"
+        name: "Sun Salutation"
+        difficulty: "INTERMEDIATE"
+        instructions:
+          - "Start in Mountain Pose"
+          - "Raise arms upward"
+          - "Forward fold"
+          - "Step back to plank"
+      progress:
+        completionPercentage: 100
+        achievements:
+          - "First Morning Session"
+          - "Perfect Form"
+
+  routines:
+    morning_routine:
+      name: "Morning Flow"
+      difficulty: "INTERMEDIATE"
+      exercises:
+        - id: "ex_101"
+          duration: 10
+        - id: "ex_102"
+          duration: 15
+      totalDuration: 25
+
+  notifications:
+    - id: "notif_001"
+      type: "SESSION_REMINDER"
+      title: "Morning Yoga Time!"
+      message: "Your session starts in 15 minutes"
+      scheduledTime: "2024-03-21T07:45:00"
+@endyaml

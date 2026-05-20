@@ -1,0 +1,175 @@
+@startuml Yoga Application Class Diagram
+
+' Style settings
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor White
+  ArrowColor Black
+  BorderColor Black
+}
+
+' Package structure
+package "com.fatima.nese.gokcenur.yoga" {
+  ' Main Classes
+  class YogaApp {
+    +main(String[] args): void
+  }
+
+  class Yoga {
+    -scanner: Scanner
+    -DEFAULT_USER_ID: String
+    -sessions: List<Session>
+    -yogaPoses: List<YogaPose>
+    -meditationTechniques: List<MeditationTechnique>
+    -breathingExercises: List<BreathingExercise>
+    -users: Map<String, String>
+    -loggedInUser: String
+    +main(String[] args): void
+    -initializeLibrary(): boolean
+    -libraryMenu(): boolean
+    -browsePoses(): boolean
+    -browseMeditationTechniques(): boolean
+    -browseBreathingExercises(): boolean
+    -scheduleSession(): boolean
+    -scheduleBreathingExerciseSession(): boolean
+    -register(): void
+    -login(): boolean
+    -mainMenu(): boolean
+    -scheduleYogaSession(): boolean
+    -scheduleMeditationSession(): boolean
+    -setReminder(): boolean
+    -viewSessions(): boolean
+    -viewReminders(): boolean
+  }
+
+  class DatabaseHelper {
+    -logger: Logger
+    -DB_URL: String
+    -conn: Connection
+    +initializeDatabase(): void
+    +closeConnection(): void
+    +insertSampleData(): void
+    +registerUser(String username, String password): boolean
+    +userExists(String username): boolean
+    +validateUser(String username, String password): String
+    +saveSession(String sessionId, String username, LocalDate date, LocalTime time, int duration, String type, String subtype, String attribute): boolean
+    +getUserSessions(String username): List<Session>
+    +saveReminder(String reminderId, String username, String sessionId, LocalDate date, LocalTime time, int reminderMinutes, String message): boolean
+    +getUserReminders(String username): List<Reminder>
+    +deleteReminder(String reminderId): boolean
+    +getAllYogaPoses(): List<YogaPose>
+    +getAllMeditationTechniques(): List<MeditationTechnique>
+    +getAllBreathingExercises(): List<BreathingExercise>
+    -rollbackConnection(): void
+  }
+
+  ' Entity Classes
+  class Session {
+    -id: String
+    -username: String
+    -date: LocalDate
+    -time: LocalTime
+    -duration: int
+    -type: String
+    -subtype: String
+    -attribute: String
+    +getId(): String
+    +getUserId(): String
+    +getDate(): LocalDate
+    +getTime(): LocalTime
+    +getDuration(): int
+    +getType(): String
+    +getSubtype(): String
+    +getSpecialAttribute(): String
+    +compareTo(Session other): int
+  }
+
+  class Reminder {
+    -id: String
+    -username: String
+    -sessionId: String
+    -date: LocalDate
+    -time: LocalTime
+    -reminderMinutes: int
+    -message: String
+    +getId(): String
+    +getSessionId(): String
+    +getDate(): LocalDate
+    +getTime(): LocalTime
+    +getReminderMinutesBefore(): int
+    +getMessage(): String
+    +getUserId(): String
+  }
+
+  ' Library Classes
+  class YogaPose {
+    -id: String
+    -name: String
+    -description: String
+    -difficulty: String
+    +getId(): String
+    +getName(): String
+    +getDescription(): String
+    +getDifficultyLevel(): String
+    +getSanskritName(): String
+    +getBenefits(): String
+  }
+
+  class MeditationTechnique {
+    -id: String
+    -name: String
+    -description: String
+    -benefits: String
+    +getId(): String
+    +getName(): String
+    +getDescription(): String
+    +getBenefits(): String
+    +getRecommendedDuration(): int
+    +getDifficultyLevel(): String
+  }
+
+  class BreathingExercise {
+    -id: String
+    -name: String
+    -description: String
+    -technique: String
+    +getId(): String
+    +getName(): String
+    +getDescription(): String
+    +getTechnique(): String
+    +getDifficultyLevel(): String
+    +getBenefits(): String
+  }
+}
+
+' Relationships
+YogaApp --> Yoga : creates
+Yoga --> DatabaseHelper : uses
+Yoga --> Session : manages
+Yoga --> Reminder : manages
+Yoga --> YogaPose : manages
+Yoga --> MeditationTechnique : manages
+Yoga --> BreathingExercise : manages
+DatabaseHelper --> Session : stores
+DatabaseHelper --> Reminder : stores
+DatabaseHelper --> YogaPose : stores
+DatabaseHelper --> MeditationTechnique : stores
+DatabaseHelper --> BreathingExercise : stores
+Session --> Reminder : has
+
+' Notes
+note right of YogaApp
+  Entry point of the application
+end note
+
+note right of DatabaseHelper
+  Manages all database operations
+  and persistence
+end note
+
+note right of Session
+  Represents a scheduled yoga,
+  meditation, or breathing session
+end note
+
+@enduml

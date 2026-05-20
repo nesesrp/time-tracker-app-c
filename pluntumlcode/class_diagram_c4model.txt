@@ -1,0 +1,93 @@
+@startuml C4_Model
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+' Custom styles
+skinparam roundCorner 20
+skinparam ArrowColor #2E86C1
+skinparam linetype ortho
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_AS_SKETCH()
+
+title Yoga Application - C4 Model Overview
+
+' CONTEXT LEVEL
+Person(user, "Yoga User", "A person who wants to practice yoga, meditation, or breathing exercises")
+
+System_Boundary(yoga_system, "Yoga Application System") {
+    ' CONTAINER LEVEL
+    Container(webApp, "Web Application", "Java, Spring MVC", "Provides web interface for users")
+    Container(mobileApp, "Mobile Application", "Java, Android SDK", "Provides mobile interface for users")
+    Container(apiGateway, "API Gateway", "Spring Cloud Gateway", "Routes and authenticates requests")
+    
+    ' Core Services
+    Container(userService, "User Service", "Spring Boot", "Manages users, profiles, and authentication")
+    Container(sessionService, "Session Service", "Spring Boot", "Manages yoga sessions and progress")
+    Container(exerciseService, "Exercise Service", "Spring Boot", "Manages exercises and routines")
+    Container(notificationService, "Notification Service", "Spring Boot", "Manages notifications and reminders")
+    
+    ' Databases
+    ContainerDb(userDb, "User Database", "PostgreSQL", "Stores user data and profiles")
+    ContainerDb(sessionDb, "Session Database", "PostgreSQL", "Stores session and progress data")
+    ContainerDb(exerciseDb, "Exercise Database", "PostgreSQL", "Stores exercises and routines")
+}
+
+' External Systems
+System_Ext(emailSystem, "Email System", "Sends email notifications")
+System_Ext(pushNotification, "Push Notification Service", "Sends mobile push notifications")
+
+' COMPONENT LEVEL (User Service Detail)
+Container_Boundary(userServiceDetail, "User Service Components") {
+    Component(userController, "User Controller", "Spring MVC Rest Controller", "Handles user operations")
+    Component(authController, "Auth Controller", "Spring MVC Rest Controller", "Handles authentication")
+    Component(userManager, "User Manager", "Spring Service", "User business logic")
+    Component(profileManager, "Profile Manager", "Spring Service", "Profile management")
+    Component(userRepository, "User Repository", "Spring Data JPA", "Data access")
+}
+
+' CLASS LEVEL (Key Classes)
+Container_Boundary(keyClasses, "Key Domain Classes") {
+    Component(userClass, "User", "Domain Class", "User entity with core attributes")
+    Component(sessionClass, "YogaSession", "Domain Class", "Session management")
+    Component(exerciseClass, "Exercise", "Domain Class", "Exercise details")
+    Component(routineClass, "YogaRoutine", "Domain Class", "Exercise routines")
+}
+
+' Context Level Relations
+Rel(user, webApp, "Uses", "HTTPS")
+Rel(user, mobileApp, "Uses", "HTTPS")
+
+' Container Level Relations
+Rel(webApp, apiGateway, "API calls", "JSON/HTTPS")
+Rel(mobileApp, apiGateway, "API calls", "JSON/HTTPS")
+Rel(apiGateway, userService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, sessionService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, exerciseService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, notificationService, "Routes to", "JSON/HTTPS")
+
+' Database Relations
+Rel_D(userService, userDb, "Reads/Writes", "JDBC")
+Rel_D(sessionService, sessionDb, "Reads/Writes", "JDBC")
+Rel_D(exerciseService, exerciseDb, "Reads/Writes", "JDBC")
+
+' External System Relations
+Rel_R(notificationService, emailSystem, "Sends via", "SMTP")
+Rel_R(notificationService, pushNotification, "Sends via", "FCM")
+
+' Component Level Relations
+Rel(userController, userManager, "Uses")
+Rel(userManager, userRepository, "Uses")
+Rel(userManager, profileManager, "Uses")
+
+' Class Level Relations
+Rel(userClass, sessionClass, "Has many")
+Rel(sessionClass, exerciseClass, "Contains")
+Rel(exerciseClass, routineClass, "Part of")
+
+SHOW_LEGEND()
+
+caption C4 Model for Yoga Application - Context, Container, Component, and Class levels
+
+@enduml

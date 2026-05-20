@@ -1,0 +1,74 @@
+@startuml C4_Component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+' Use custom styles
+skinparam roundCorner 20
+skinparam ArrowColor #884EA0
+skinparam linetype ortho
+
+' Layout settings
+LAYOUT_WITH_LEGEND()
+LAYOUT_AS_SKETCH()
+
+title [Component Diagram] User Service\n\n Detailed view of the User Service components and their interactions
+
+Container(apiGateway, "API Gateway", "Spring Cloud Gateway", "Routes and authenticates requests")
+
+Container_Boundary(userService, "User Service") {
+    Component(userController, "User Controller", "Spring MVC Rest Controller", "Handles HTTP requests for user operations")
+    
+    Component(authController, "Auth Controller", "Spring MVC Rest Controller", "Handles authentication and authorization requests")
+    
+    Component(userManager, "User Manager", "Spring Service", "Manages user operations and business logic")
+    
+    Component(authManager, "Auth Manager", "Spring Service", "Handles authentication logic and JWT operations")
+    
+    Component(profileManager, "Profile Manager", "Spring Service", "Manages user profile and preferences")
+    
+    Component(userRepository, "User Repository", "Spring Data JPA", "Handles user data persistence")
+    
+    Component(profileRepository, "Profile Repository", "Spring Data JPA", "Handles profile data persistence")
+    
+    Component(securityConfig, "Security Config", "Spring Security", "Configures security settings and policies")
+    
+    Component(jwtUtil, "JWT Utility", "Java Class", "Handles JWT token generation and validation")
+    
+    Component(passwordEncoder, "Password Encoder", "BCrypt", "Handles password hashing and verification")
+    
+    Component(validationUtil, "Validation Utility", "Java Class", "Validates user input and data")
+}
+
+ContainerDb(userDb, "User Database", "PostgreSQL", "Stores user data")
+
+' External Auth Provider
+System_Ext(oauth, "OAuth Provider", "External authentication service")
+
+' API Gateway interactions
+Rel(apiGateway, userController, "Makes API calls to", "JSON/HTTPS")
+Rel(apiGateway, authController, "Makes API calls to", "JSON/HTTPS")
+
+' Controller to Manager
+Rel_R(userController, userManager, "Uses")
+Rel_R(userController, validationUtil, "Uses")
+Rel_R(authController, authManager, "Uses")
+
+' Manager to Repository
+Rel_R(userManager, userRepository, "Uses")
+Rel_R(profileManager, profileRepository, "Uses")
+Rel_R(userManager, profileManager, "Uses")
+
+' Auth related
+Rel_R(authManager, jwtUtil, "Uses")
+Rel_R(authManager, passwordEncoder, "Uses")
+Rel_R(authManager, oauth, "Authenticates with")
+Rel_R(securityConfig, jwtUtil, "Configures")
+
+' Database interactions
+Rel_D(userRepository, userDb, "Reads/Writes to")
+Rel_D(profileRepository, userDb, "Reads/Writes to")
+
+SHOW_LEGEND()
+
+caption Component diagram for User Service - Shows the internal components and their interactions
+
+@enduml

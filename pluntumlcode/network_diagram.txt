@@ -1,0 +1,54 @@
+@startuml
+nwdiag {
+  // Network groups
+  network internet {
+      address = "Internet"
+      
+      // External User Access
+      mobile_client [address = "Mobile App\nClient"];
+      web_client [address = "Web App\nClient"];
+      
+      // Load Balancer & CDN
+      cdn [address = "Content Delivery\nNetwork"];
+      load_balancer [address = "Load Balancer\n(AWS ELB)"];
+  }
+
+  network dmz {
+      address = "192.168.1.0/24"
+      color = "pink"
+      
+      load_balancer;
+      api_gateway [address = "API Gateway\n192.168.1.10"];
+      cdn;
+  }
+
+  network app_network {
+      address = "192.168.2.0/24"
+      color = "palegreen"
+      
+      api_gateway;
+      user_service [address = "User Service\n192.168.2.10"];
+      session_service [address = "Session Service\n192.168.2.20"];
+      exercise_service [address = "Exercise Service\n192.168.2.30"];
+      notification_service [address = "Notification Service\n192.168.2.40"];
+  }
+
+  network db_network {
+      address = "192.168.3.0/24"
+      color = "lightblue"
+      
+      user_db [address = "User DB\n192.168.3.10"];
+      session_db [address = "Session DB\n192.168.3.20"];
+      exercise_db [address = "Exercise DB\n192.168.3.30"];
+  }
+
+  network external_services {
+      address = "External Services"
+      color = "lightyellow"
+      
+      notification_service;
+      email_service [address = "Email Service\n(SMTP)"];
+      push_notification [address = "Push Notification\n(Firebase)"];
+  }
+}
+@enduml

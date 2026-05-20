@@ -1,0 +1,93 @@
+@startuml Yoga Application Component Diagram
+
+' Style settings
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+}
+
+' Hide stereotype
+hide stereotype
+
+' Interfaces
+interface "User Interface" as UI
+interface "Database Access" as DB_ACCESS
+interface "Session Management" as SESSION_MGMT
+interface "Reminder Management" as REMINDER_MGMT
+interface "Library Access" as LIB_ACCESS
+
+' Main Components
+[YogaApp] as app
+[User Management] as user_mgmt
+[Database Helper] as db_helper
+[Session Controller] as session_ctrl
+[Reminder Controller] as reminder_ctrl
+[Library Controller] as lib_ctrl
+
+' Database
+database "SQLite Database" as db {
+  [Users Table]
+  [Sessions Table]
+  [Reminders Table]
+  [Yoga Poses Table]
+  [Meditation Techniques Table]
+  [Breathing Exercises Table]
+}
+
+' Library Components
+package "Library" {
+  [Yoga Poses Manager]
+  [Meditation Techniques Manager]
+  [Breathing Exercises Manager]
+}
+
+' Relationships
+UI - app
+app ..> UI : uses
+
+app --> user_mgmt
+app --> session_ctrl
+app --> reminder_ctrl
+app --> lib_ctrl
+
+user_mgmt --> DB_ACCESS
+session_ctrl --> DB_ACCESS
+reminder_ctrl --> DB_ACCESS
+lib_ctrl --> DB_ACCESS
+
+db_helper - DB_ACCESS
+db_helper --> db : manages
+
+session_ctrl - SESSION_MGMT
+reminder_ctrl - REMINDER_MGMT
+lib_ctrl - LIB_ACCESS
+
+[Yoga Poses Manager] --> LIB_ACCESS
+[Meditation Techniques Manager] --> LIB_ACCESS
+[Breathing Exercises Manager] --> LIB_ACCESS
+
+' Dependencies
+user_mgmt ..> db_helper : uses
+session_ctrl ..> db_helper : uses
+reminder_ctrl ..> db_helper : uses
+lib_ctrl ..> db_helper : uses
+
+' Notes
+note right of app
+  Main application component
+  that coordinates all operations
+end note
+
+note right of db_helper
+  Handles all database
+  operations and connections
+end note
+
+note right of Library
+  Manages different types
+  of exercises and techniques
+end note
+
+@enduml

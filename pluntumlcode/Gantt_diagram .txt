@@ -1,0 +1,82 @@
+@startgantt
+projectscale weekly
+saturday are closed
+sunday are closed
+
+Project starts 2024-04-01
+
+-- Project Preparation Phase --
+[Project Kick-off Meeting] as [PBT] lasts 2 days
+[Requirements Analysis] as [GA] lasts 7 days
+[GA] starts at [PBT]'s end
+[Technical Design] as [TT] lasts 5 days
+[TT] starts at [GA]'s end
+
+-- Development Phase --
+[Database Design] as [VT] lasts 10 days
+[VT] starts at [TT]'s end
+
+[Backend Development] as [BG] lasts 30 days
+[BG] starts at [VT]'s end
+[User Management] as [KY] lasts 10 days
+[KY] starts at [BG]'s start
+[Session Management] as [SY] lasts 15 days
+[SY] starts at [KY]'s end
+[Progress Tracking] as [IT] lasts 10 days
+[IT] starts at [SY]'s start
+
+[Frontend Development] as [FG] lasts 25 days
+[FG] starts at [BG]'s start
+[UI Design] as [UI] lasts 10 days
+[UI] starts at [FG]'s start
+[User Interface] as [KA] lasts 15 days
+[KA] starts at [UI]'s end
+[Responsive Design] as [RT] lasts 8 days
+[RT] starts at [KA]'s start
+
+-- Testing Phase --
+[Unit Testing] as [BT] lasts 15 days
+[BT] starts at [BG]'s end
+[Integration Testing] as [ET] lasts 10 days
+[ET] starts at [BT]'s end
+[User Acceptance Testing] as [KT] lasts 10 days
+[KT] starts at [ET]'s end
+
+-- Deployment Phase --
+[Server Preparation] as [SH] lasts 5 days
+[SH] starts at [KT]'s end
+[Application Deployment] as [UD] lasts 3 days
+[UD] starts at [SH]'s end
+[Final Checks] as [SK] lasts 2 days
+[SK] starts at [UD]'s end
+
+-- Project Management --
+[Documentation] as [DOK] lasts 90 days
+[DOK] starts at [PBT]'s start
+[Project Management] as [PY] lasts 90 days
+[PY] starts at [PBT]'s start
+
+[PBT] is colored in LightBlue
+[GA] is colored in LightGreen
+[TT] is colored in LightGreen
+[VT] is colored in LightYellow
+[BG] is colored in LightPink
+[FG] is colored in LightPink
+[BT] is colored in LightCoral
+[ET] is colored in LightCoral
+[KT] is colored in LightCoral
+[SH] is colored in LightGray
+[UD] is colored in LightGray
+[SK] is colored in LightGray
+[DOK] is colored in LightBlue
+[PY] is colored in LightBlue
+
+-- Milestones --
+[Project Start] as [M1] happens at [PBT]'s start
+[Design Completed] as [M2] happens at [TT]'s end
+[Backend Completed] as [M3] happens at [BG]'s end
+[Frontend Completed] as [M4] happens at [FG]'s end
+[Testing Completed] as [M5] happens at [KT]'s end
+[Project Completed] as [M6] happens at [SK]'s end
+
+@endgantt

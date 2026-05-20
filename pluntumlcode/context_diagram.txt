@@ -1,0 +1,23 @@
+@startuml C4_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+'LAYOUT_WITH_LEGEND()
+LAYOUT_TOP_DOWN()
+LAYOUT_AS_SKETCH()
+
+title Context Diagram for Yoga Application System
+
+Person(user, "Yoga User", "A person who wants to practice yoga, meditation, or breathing exercises")
+
+System(yogaApp, "Yoga Application", "Allows users to schedule and manage yoga sessions, access exercise library, and set reminders")
+
+System_Ext(notificationSystem, "Notification System", "Sends reminders and alerts to users")
+
+System_Ext(database, "Local Database", "Stores user data, sessions, and exercise library")
+
+Rel(user, yogaApp, "Uses", "Schedule sessions, view exercises, set reminders")
+Rel(yogaApp, notificationSystem, "Sends", "Reminder requests")
+Rel(notificationSystem, user, "Notifies", "Session reminders")
+Rel(yogaApp, database, "Reads/Writes", "User data, sessions, exercises")
+
+@enduml

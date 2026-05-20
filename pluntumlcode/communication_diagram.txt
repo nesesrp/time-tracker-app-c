@@ -1,0 +1,112 @@
+@startuml
+!theme plain
+skinparam component {
+    BackgroundColor #FFFFFF
+    BorderColor #2C3E50
+    FontColor #2C3E50
+    FontSize 14
+    FontName Arial
+}
+skinparam note {
+    BackgroundColor #FFF9C4
+    BorderColor #FBC02D
+    FontColor #2C3E50
+}
+skinparam arrow {
+    Color #2C3E50
+    FontColor #2C3E50
+    FontSize 12
+    FontName Arial
+}
+
+title Yoga Application - Communication Diagram
+
+' Main components
+actor "User" as User
+component "Mobile Application" as App
+component "Authentication Service" as Auth
+component "User Service" as UserService
+component "Session Service" as SessionService
+component "Progress Tracking Service" as ProgressService
+component "Notification Service" as NotificationService
+database "Database" as DB
+
+' Communication between User and Mobile Application
+User -right-> App : "Open Application"
+User -right-> App : "Register"
+User -right-> App : "Login"
+User -right-> App : "Start Yoga Session"
+User -right-> App : "Change Pose"
+User -right-> App : "Request Progress Report"
+User -right-> App : "Change Notification Settings"
+User -right-> App : "Complete Session"
+App -left-> User : "Registration Successful"
+App -left-> User : "Redirect to Home Screen"
+App -left-> User : "Session Started"
+App -left-> User : "Next Pose"
+App -left-> User : "Progress Report"
+App -left-> User : "Settings Saved"
+App -left-> User : "Session Summary"
+App -left-> User : "Achievement Notification"
+
+' Communication between Mobile Application and Services
+App -down-> Auth : "Registration Request"
+App -down-> Auth : "Login Request"
+Auth -up-> App : "Registration Completed"
+Auth -up-> App : "Login Successful"
+
+App -down-> SessionService : "Create Session"
+App -down-> SessionService : "Update Pose"
+App -down-> SessionService : "End Session"
+SessionService -up-> App : "Session Ready"
+SessionService -up-> App : "Pose Updated"
+SessionService -up-> App : "Session Completed"
+
+App -down-> ProgressService : "Request Progress Data"
+ProgressService -up-> App : "Progress Report"
+
+App -down-> NotificationService : "Update Notification Preferences"
+NotificationService -up-> App : "Settings Updated"
+
+' Communication between Services
+Auth -right-> UserService : "Save User Information"
+UserService -left-> Auth : "Registration Successful"
+
+SessionService -right-> ProgressService : "Update Progress Data"
+ProgressService -left-> SessionService : "Progress Updated"
+
+SessionService -right-> NotificationService : "Send Achievement Notification"
+
+' Communication between Services and Database
+UserService -down-> DB : "Save User Data"
+DB -up-> UserService : "Save Confirmation"
+
+Auth -down-> DB : "Authenticate"
+DB -up-> Auth : "User Authenticated"
+
+SessionService -down-> DB : "Save Session Data"
+SessionService -down-> DB : "Update Pose Data"
+SessionService -down-> DB : "Update Session Data"
+DB -up-> SessionService : "Session Created"
+DB -up-> SessionService : "Update Completed"
+DB -up-> SessionService : "Session Completed"
+
+ProgressService -down-> DB : "Query User Progress Data"
+ProgressService -down-> DB : "Update Progress Data"
+DB -up-> ProgressService : "Progress Data"
+DB -up-> ProgressService : "Progress Updated"
+
+NotificationService -down-> DB : "Save Notification Settings"
+DB -up-> NotificationService : "Settings Saved"
+
+' Notes
+note right of User : "Application user"
+note right of App : "Mobile application interface"
+note right of Auth : "Authentication operations"
+note right of UserService : "User information management"
+note right of SessionService : "Yoga session management"
+note right of ProgressService : "Progress tracking"
+note right of NotificationService : "Notification management"
+note right of DB : "Data storage"
+
+@enduml

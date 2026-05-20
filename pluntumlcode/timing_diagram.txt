@@ -1,0 +1,58 @@
+@startuml
+
+concise "User" as U
+concise "System" as S
+concise "Session" as SS
+concise "Reminder" as R
+
+' === Initial State ===
+@0
+U is "Idle"
+S is "Monitoring"
+SS is "Not Started"
+R is "Inactive"
+
+@15
+' (Gap - extending lines)
+
+' === User Preparing ===
+@30
+U is "Preparing"
+S is "Alerting"
+SS is "Scheduled"
+R is "Active"
+
+@45
+' (Gap)
+
+' === User Becomes Active ===
+@60
+U is "Active"
+S is "Tracking"
+SS is "In Progress"
+R is "Sent"
+
+@75
+' (Gap)
+
+' === Reminder Completed ===
+@90
+U is "Active"
+S is "Tracking"
+SS is "In Progress"
+R is "Complete"
+
+@105
+' (Gap)
+
+' === Session and User Completed ===
+@120
+U is "Done"
+S is "Saving"
+SS is "Completed"
+R is "Inactive"
+
+@135
+' (Final gap - extending closure)
+
+@enduml

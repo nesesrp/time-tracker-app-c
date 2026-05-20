@@ -1,0 +1,181 @@
+@startuml Yoga Application Object Diagram
+
+' Style settings
+skinparam objectAttributeIconSize 0
+skinparam object {
+  BackgroundColor White
+  ArrowColor Black
+  BorderColor Black
+}
+
+' Hide package names from borders
+hide stereotype
+skinparam packageStyle rectangle
+skinparam package {
+  BorderColor Transparent
+  BackgroundColor Transparent
+}
+
+' Objects without package visibility
+object "yogaApp" as yogaApp {
+  main = "String[] args"
+}
+
+object "yoga" as yoga {
+  scanner = "Scanner instance"
+  DEFAULT_USER_ID = "default_user"
+  sessions = "List<Session> with 3 sessions"
+  yogaPoses = "List<YogaPose> with 5 poses"
+  meditationTechniques = "List<MeditationTechnique> with 4 techniques"
+  breathingExercises = "List<BreathingExercise> with 3 exercises"
+  users = "Map<String, String> with 2 users"
+  loggedInUser = "fatima"
+}
+
+object "databaseHelper" as dbHelper {
+  logger = "Logger instance"
+  DB_URL = "jdbc:sqlite:yoga_app.db"
+  conn = "Connection instance"
+}
+
+' Entity Objects
+object "session1" as session1 {
+  id = "sess-001"
+  username = "fatima"
+  date = "2023-05-15"
+  time = "09:00"
+  duration = 60
+  type = "Yoga"
+  subtype = "Hatha"
+  attribute = "Morning session"
+}
+
+object "session2" as session2 {
+  id = "sess-002"
+  username = "fatima"
+  date = "2023-05-16"
+  time = "18:30"
+  duration = 45
+  type = "Meditation"
+  subtype = "Mindfulness"
+  attribute = "Evening session"
+}
+
+object "session3" as session3 {
+  id = "sess-003"
+  username = "fatima"
+  date = "2023-05-17"
+  time = "10:00"
+  duration = 30
+  type = "Breathing"
+  subtype = "Box Breathing"
+  attribute = "Stress relief"
+}
+
+object "reminder1" as reminder1 {
+  id = "rem-001"
+  username = "fatima"
+  sessionId = "sess-001"
+  date = "2023-05-15"
+  time = "08:30"
+  reminderMinutes = 30
+  message = "Yoga session in 30 minutes"
+}
+
+object "reminder2" as reminder2 {
+  id = "rem-002"
+  username = "fatima"
+  sessionId = "sess-002"
+  date = "2023-05-16"
+  time = "18:00"
+  reminderMinutes = 30
+  message = "Meditation session in 30 minutes"
+}
+
+' Library Objects
+object "yogaPose1" as yogaPose1 {
+  id = "pose-001"
+  name = "Downward Dog"
+  description = "Temel yoga pozlarından biri"
+  difficulty = "Başlangıç"
+}
+
+object "yogaPose2" as yogaPose2 {
+  id = "pose-002"
+  name = "Warrior Pose"
+  description = "Güç ve denge pozu"
+  difficulty = "Orta Seviye"
+}
+
+object "meditationTechnique1" as meditationTechnique1 {
+  id = "med-001"
+  name = "Mindfulness Meditation"
+  description = "Şu anki deneyime odaklanma"
+  benefits = "Stresi azaltır, zihni sakinleştirir"
+}
+
+object "meditationTechnique2" as meditationTechnique2 {
+  id = "med-002"
+  name = "Zen Meditation"
+  description = "Oturarak yapılan derin meditasyon"
+  benefits = "Konsantrasyonu artırır"
+}
+
+object "breathingExercise1" as breathingExercise1 {
+  id = "breath-001"
+  name = "Box Breathing"
+  description = "Eşit süreli nefes alma tekniği"
+  technique = "4-4-4-4 nefes tekniği"
+}
+
+object "breathingExercise2" as breathingExercise2 {
+  id = "breath-002"
+  name = "Alternate Nostril Breathing"
+  description = "Burun delikleri arasında nefes değişimi"
+  technique = "Enerji dengesini sağlama"
+}
+
+' Relationships
+yogaApp --> yoga : creates
+yoga --> dbHelper : uses
+yoga --> session1 : manages
+yoga --> session2 : manages
+yoga --> session3 : manages
+yoga --> reminder1 : manages
+yoga --> reminder2 : manages
+yoga --> yogaPose1 : manages
+yoga --> yogaPose2 : manages
+yoga --> meditationTechnique1 : manages
+yoga --> meditationTechnique2 : manages
+yoga --> breathingExercise1 : manages
+yoga --> breathingExercise2 : manages
+dbHelper --> session1 : stores
+dbHelper --> session2 : stores
+dbHelper --> session3 : stores
+dbHelper --> reminder1 : stores
+dbHelper --> reminder2 : stores
+dbHelper --> yogaPose1 : stores
+dbHelper --> yogaPose2 : stores
+dbHelper --> meditationTechnique1 : stores
+dbHelper --> meditationTechnique2 : stores
+dbHelper --> breathingExercise1 : stores
+dbHelper --> breathingExercise2 : stores
+session1 --> reminder1 : has
+session2 --> reminder2 : has
+
+' Notes
+note right of yogaApp
+  Application instance
+end note
+
+note right of yoga
+  Main application logic
+  with logged-in user "fatima"
+end note
+
+note right of dbHelper
+  Database connection
+  and operations
+end note
+
+@enduml

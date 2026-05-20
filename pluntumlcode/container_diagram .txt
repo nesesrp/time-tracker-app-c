@@ -1,0 +1,75 @@
+@startuml C4_Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+' Use custom styles
+skinparam roundCorner 20
+skinparam ArrowColor #2E86C1
+skinparam linetype ortho
+
+' Layout settings
+LAYOUT_TOP_DOWN()
+LAYOUT_AS_SKETCH()
+LAYOUT_WITH_LEGEND()
+
+title [Container Diagram] Yoga Application System\n\n Detailed view of the Yoga Application architecture
+
+Person(user, "Yoga User", "A person who wants to practice yoga, meditation, or breathing exercises")
+
+System_Boundary(yoga_system, "Yoga Application System") {
+    Container(mobileApp, "Mobile Application", "Java, Android SDK", "Provides users with a mobile interface for accessing yoga features and managing their practice")
+    
+    Container(webApp, "Web Application", "Java, Spring MVC", "Provides users with a web interface for accessing yoga features and managing their practice")
+    
+    Container(apiGateway, "API Gateway", "Spring Cloud Gateway", "Handles API routing, composition, and security")
+    
+    Container(userService, "User Service", "Spring Boot", "Handles user authentication, profiles, and preferences")
+    
+    Container(sessionService, "Session Service", "Spring Boot", "Manages yoga sessions, schedules, and tracking")
+    
+    Container(exerciseService, "Exercise Service", "Spring Boot", "Manages the yoga exercise library and routines")
+    
+    Container(notificationService, "Notification Service", "Spring Boot", "Manages and sends notifications to users")
+    
+    ContainerDb(userDb, "User Database", "PostgreSQL", "Stores user profiles, authentication data, and preferences")
+    
+    ContainerDb(sessionDb, "Session Database", "PostgreSQL", "Stores yoga session data and user progress")
+    
+    ContainerDb(exerciseDb, "Exercise Database", "PostgreSQL", "Stores yoga exercises, routines, and categories")
+}
+
+System_Ext(emailSystem, "Email System", "Sends email notifications")
+System_Ext(pushNotification, "Push Notification Service", "Sends mobile push notifications")
+
+' User interactions
+Rel(user, webApp, "Uses", "HTTPS")
+Rel(user, mobileApp, "Uses", "HTTPS")
+
+' Frontend to Gateway
+Rel(webApp, apiGateway, "Makes API calls to", "JSON/HTTPS")
+Rel(mobileApp, apiGateway, "Makes API calls to", "JSON/HTTPS")
+
+' Gateway to Services
+Rel(apiGateway, userService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, sessionService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, exerciseService, "Routes to", "JSON/HTTPS")
+Rel(apiGateway, notificationService, "Routes to", "JSON/HTTPS")
+
+' Service to Database
+Rel_R(userService, userDb, "Reads/Writes", "JDBC")
+Rel_R(sessionService, sessionDb, "Reads/Writes", "JDBC")
+Rel_R(exerciseService, exerciseDb, "Reads/Writes", "JDBC")
+
+' Notification Service interactions
+Rel_R(notificationService, emailSystem, "Sends via", "SMTP")
+Rel_R(notificationService, pushNotification, "Sends via", "Firebase Cloud Messaging")
+
+' Inter-service communication
+Rel_L(sessionService, userService, "Gets user info", "REST")
+Rel_L(exerciseService, userService, "Gets user preferences", "REST")
+Rel_L(notificationService, sessionService, "Gets session reminders", "REST")
+
+SHOW_LEGEND()
+
+caption Container diagram for Yoga Application - Shows the internal components and their interactions
+
+@enduml
